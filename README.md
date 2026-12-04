@@ -45,6 +45,14 @@ push / pull request
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credenciais da AWS (região `us-east-2`) |
 | `DBHOST`, `DBPORT`, `DBUSER`, `DBPASSWORD`, `DBNAME` | Conexão com o PostgreSQL |
 
+### Deploy desligado por padrão
+
+Os jobs que publicam imagem ou fazem deploy só rodam com a variável de repositório `DEPLOY_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Sem ela, o pipeline só compila e testa.
+
+Os secrets da tabela acima foram apagados do repositório (auditoria de 2026-12-04), porque a infraestrutura do curso não existe mais. Para rodar o deploy de novo, recrie cada secret com valores novos e depois ligue a `DEPLOY_ENABLED`.
+
+As actions estão fixadas por SHA de commit, e o `go.yml` declara `permissions: contents: read`. Ao atualizar uma action, troque o SHA (não volte para tag).
+
 ### Infraestrutura esperada
 
 - Cluster ECS `api-go`, serviço `service-api-go` e task definition `task-api-go` com um container chamado `go`.
