@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Autenticando credenciais AWS
-        uses: aws-actions/configure-aws-credentials@v1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -25,7 +25,7 @@ jobs:
 
       - name: COLANDO NOVO ID DA IMAGEM NA DEFINICAO DE TAREFA ECS
         id: task-def
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7 # v1.9.1
         with:
             task-definition: task-definition.json
             container-name: go
@@ -39,7 +39,7 @@ jobs:
                 PORT= 8000
 
       - name: Fazendo o Deploy da definicao da tarefa no AWS ECS
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        uses: aws-actions/amazon-ecs-deploy-task-definition@a00d4d57ac0de1a99b39fe469f3d898d38717c2b # v2.6.4
         with:
             task-definition: ${{ steps.task-def.outputs.task-definition }}
             service: service-api-go
@@ -52,7 +52,7 @@ jobs:
 
       - name: Fazendo o rollback do Deploy da definicao da tarefa no AWS ECS
         if: ${{ env.REQUEST != 0}}
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        uses: aws-actions/amazon-ecs-deploy-task-definition@a00d4d57ac0de1a99b39fe469f3d898d38717c2b # v2.6.4
         with:
             task-definition: task-definition.json.old
             service: service-api-go

@@ -10,14 +10,14 @@ jobs:
         runs-on: ubuntu-latest
         steps:        
         - name: Download a Build Artifact
-          uses: actions/download-artifact@v2.1.1
+          uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
           with:
             name: app_go
             
-        - uses: actions/checkout@v3
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
         - name: Deploy to Staging server
-          uses: easingthemes/ssh-deploy@main
+          uses: easingthemes/ssh-deploy@734a8611e9919d2b54afd6498990494553b59538 # v6.0.1
           with:
             SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
             REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
@@ -26,7 +26,7 @@ jobs:
             EXCLUDE: "postgres-data"
 
         - name: executing remote ssh commands using password
-          uses: appleboy/ssh-action@v1.0.0
+          uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
           with:
             host: ${{ secrets.REMOTE_HOST }}
             username: ${{ secrets.REMOTE_USER }}
