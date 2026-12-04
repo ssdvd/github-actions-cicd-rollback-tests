@@ -35,17 +35,21 @@ jobs:
       with:
         go-version: '${{ matrix.go_version }}'
 
-    - name: env off
-      run: go env -w GO111MODULE=off
-
-    - name: build-db
-      run: docker compose build
-
     - name: create-db
-      run: docker compose up -d
+      run: docker compose up -d postgres
 
-#    - name: Test
-#      run: go test -v main_test.go
+    - name: wait-db
+      run: for i in $(seq 1 30); do docker compose exec -T postgres pg_isready -U root && exit 0; sleep 2; done; exit 1
+
+    # Testes de integração: gravam e leem no Postgres do docker-compose (só existe dentro do CI).
+    - name: Test
+      env:
+        HOST: localhost
+        USER: root
+        PASSWORD: root
+        DBNAME: root
+        DBPORT: "5432"
+      run: go test -v ./...
 
   build:
     needs: test
